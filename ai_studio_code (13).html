@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi POKLAHSAR</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #0b5ed7;
+      --primary-dark: #073b8c;
+      --primary-light: #e7f1ff;
+      --accent: #00b4d8;
+      --bg: #f1f5fb;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --sidebar-width: 295px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ======================
+       SIDEBAR
+    ====================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: linear-gradient(180deg, #0b5ed7 0%, #073882 100%);
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 4px 0 24px rgba(7, 56, 130, 0.18);
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+    }
+
+    .logo {
+      padding: 26px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      margin-bottom: 5px;
+    }
+
+    .logo p {
+      font-size: 12.5px;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    .menu {
+      padding: 18px 14px;
+    }
+
+    .menu-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: rgba(255, 255, 255, 0.55);
+      padding: 8px 14px 6px;
+      font-weight: 700;
+    }
+
+    .menu ul {
+      list-style: none;
+    }
+
+    .menu li {
+      margin-bottom: 4px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .menu a .link-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .menu a .link-left i {
+      width: 18px;
+      text-align: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .menu a:hover,
+    .menu a.active-link {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+
+    .chevron-icon {
+      font-size: 11px;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    /* SUB MENU */
+    .submenu {
+      display: none;
+      margin-left: 12px;
+      margin-top: 4px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .submenu.open {
+      display: block;
+    }
+
+    .submenu li {
+      margin-bottom: 3px;
+    }
+
+    .submenu a {
+      padding: 9px 12px;
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+    }
+
+    .submenu a:hover,
+    .submenu a.active-link {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .submenu.level2 {
+      margin-left: 8px;
+      background: rgba(0, 0, 0, 0.14);
+      padding: 6px;
+      border-radius: 8px;
+      border-left: none;
+    }
+
+    /* ======================
+       MAIN AREA
+    ====================== */
+    .main {
+      margin-left: var(--sidebar-width);
+      width: calc(100% - var(--sidebar-width));
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .topbar-left h2 {
+      color: var(--primary-dark);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .topbar-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 28px;
+      flex: 1;
+    }
+
+    .main-view {
+      display: none;
+    }
+    .main-view.active {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--card-bg);
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #0b5ed7, #00b4d8);
+      min-height: 260px;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-overlay-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(7, 56, 130, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-content {
+      padding: 4px 10px 10px;
+    }
+
+    .hero-content h2 {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-content p {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: #475569;
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .section-header h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header h3 i {
+      color: var(--primary);
+    }
+
+    .btn-primary-outline {
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* HASIL DATA KELOMPOK (SUMMARY CARDS) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(11, 94, 215, 0.1);
+      border-color: #bfd7ff;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .bg-blue { background: #e7f1ff; color: #0b5ed7; }
+    .bg-cyan { background: #e0f7fa; color: #0096c7; }
+    .bg-emerald { background: #dcfce7; color: #16a34a; }
+    .bg-amber { background: #fef3c7; color: #d97706; }
+
+    .stat-info h4 {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-info .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .stat-info span {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* HASIL TUGAS INDIVIDU (MEMBER CARDS) */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 24px rgba(11, 94, 215, 0.12);
+    }
+
+    .member-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0b5ed7, #0096c7);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .member-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .member-meta h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-meta p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .member-arrow {
+      color: var(--primary);
+      font-size: 13px;
+      opacity: 0.7;
+      transition: transform 0.25s;
+    }
+
+    .member-card:hover .member-arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    /* ======================
+       SEJARAH KELOMPOK VIEW
+    ====================== */
+    .page-banner {
+      background: linear-gradient(120deg, #0b5ed7, #073882);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(11, 94, 215, 0.18);
+    }
+
+    .page-banner .eyebrow {
+      font-size: 12px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .page-banner h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .page-banner p {
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .history-layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .group-nav-card,
+    .history-article-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .group-nav-card {
+      padding: 18px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .nav-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 11px 13px;
+      border-radius: 10px;
+      color: #33465b;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #f0f5fa;
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .nav-btn .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #93c5fd;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .dot {
+      background: var(--primary);
+    }
+
+    .history-article-card {
+      padding: clamp(22px, 3.5vw, 38px);
+      min-height: 510px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .history-article-card h2 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .group-lead {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left !important;
+    }
+
+    .history-article-card h3 {
+      font-size: 17.5px;
+      margin: 24px 0 10px;
+      color: #1e3a5f;
+      font-weight: 700;
+    }
+
+    .history-article-card h4 {
+      font-size: 15.5px;
+      margin: 14px 0 6px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .history-article-card p {
+      margin-bottom: 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #334155;
+      text-align: justify;
+    }
+
+    .history-article-card p.intro {
+      font-size: 15.8px;
+      color: #1e293b;
+      margin-top: 8px;
+    }
+
+    .welcome {
+      background: linear-gradient(135deg, #f0f6fc, #ffffff);
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      border-radius: 14px;
+      margin: 22px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    .welcome strong {
+      color: var(--primary-dark);
+      font-size: 16px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: 12px;
+    }
+
+    .stat b {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .note {
+      font-size: 13.5px;
+      color: #475569;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 15px;
+      margin-top: 24px;
+      border-radius: 0 10px 10px 0;
+      line-height: 1.6;
+    }
+
+    .note a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .note a:hover {
+      text-decoration: underline;
+    }
+
+    .sub-footer-note {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ======================
+       BIODATA SYAHMIRA VIEW
+    ====================== */
+    .bio-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .bio-hero {
+      background: linear-gradient(120deg, #1d4ed8, #6d28d9);
+      color: #ffffff;
+      text-align: center;
+      padding: 38px 20px 32px;
+      position: relative;
+    }
+
+    .bio-back-btn {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bio-back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .bio-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      border: 3px solid rgba(255, 255, 255, 0.78);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .bio-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bio-hero h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .bio-hero p {
+      font-size: 14.5px;
+      opacity: 0.9;
+    }
+
+    .bio-navbar {
+      background: #1e293b;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .bio-tab {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .bio-tab:hover,
+    .bio-tab.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .bio-body {
+      padding: 28px;
+    }
+
+    .bio-panel {
+      display: none;
+    }
+
+    .bio-panel.active {
+      display: block;
+    }
+
+    .bio-panel h3 {
+      font-size: 20px;
+      color: #1d4ed8;
+      margin-bottom: 16px;
+    }
+
+    .bio-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 15px;
+    }
+
+    .bio-row:last-child {
+      border-bottom: none;
+    }
+
+    .bio-label {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .bio-value {
+      color: #334155;
+    }
+
+    .bio-placeholder {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* OVERLAY MOBILE */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 950;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1050px) {
+      .history-layout {
+        grid-template-columns: 1fr;
+      }
+      .group-nav-card {
+        position: static;
+      }
+      .nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.show {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.show {
+        display: block;
+      }
+      .main {
+        margin-left: 0;
+        width: 100%;
+      }
+      .mobile-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-image-wrap img {
+        height: 240px;
+      }
+      .topbar-badge span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bio-back-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      .bio-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .nav-list,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay untuk mode HP -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-fish"></i>
+      </div>
+      <h2>POKLAHSAR</h2>
+      <p>Kelompok Pengolah dan Pemasar Hasil Perikanan</p>
+    </div>
+
+    <div class="menu">
+      <div class="menu-label">Navigasi Utama</div>
+      <ul>
+        <!-- MENU UTAMA -->
+        <li>
+          <a href="#menu" id="navMenuLink" class="active-link" onclick="openMainView('menuView', this); return false;">
+            <span class="link-left"><i class="fas fa-home"></i> Menu</span>
+          </a>
+        </li>
+
+        <!-- DROPDOWN INDIVIDU -->
+        <li>
+          <a href="#" onclick="toggleMenu('individuMenu', this); return false;">
+            <span class="link-left"><i class="fas fa-user"></i> Individu</span>
+            <i class="fas fa-chevron-down chevron-icon"></i>
+          </a>
+          <ul id="individuMenu" class="submenu">
+            <!-- Submenu Buku -->
+            <li>
+              <a href="#" onclick="toggleMenu('bukuMenu', this); return false;">
+                <span class="link-left"><i class="fas fa-book"></i> Buku</span>
+                <i class="fas fa-chevron-down chevron-icon"></i>
+              </a>
+              <ul id="bukuMenu" class="submenu level2">
+                <li><a href="tamukelompok.html">Tamu Kelompok &amp; Agenda Surat</a></li>
+                <li><a href="kaskelompok.html">Kas Kelompok</a></li>
+                <li><a href="notulenrapat.html">Notulen Rapat</a></li>
+                <li><a href="ruk.html">RUK</a></li>
+                <li><a href="rub.html">RUB</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="rencanakegiatan.html">
+                <span class="link-left"><i class="fas fa-calendar-check"></i> Rencana Kegiatan</span>
+              </a>
+            </li>
+            <li>
+              <a href="produksikelompok.html">
+                <span class="link-left"><i class="fas fa-industry"></i> Produksi Kelompok &amp; Pola Produksi</span>
+              </a>
+            </li>
+            <li>
+              <a href="inventarisbarang.html">
+                <span class="link-left"><i class="fas fa-boxes-stacked"></i> Inventaris Barang</span>
+              </a>
+            </li>
+            <li>
+              <a href="iurankelompok.html">
+                <span class="link-left"><i class="fas fa-coins"></i> Iuran Kelompok</span>
+              </a>
+            </li>
+            <li>
+              <a href="pinjamananggota.html">
+                <span class="link-left"><i class="fas fa-hand-holding-dollar"></i> Pinjaman Anggota</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- DROPDOWN KELOMPOK -->
+        <li>
+          <a href="#" id="kelompokToggleBtn" onclick="toggleMenu('kelompokMenu', this); return false;">
+            <span class="link-left"><i class="fas fa-users"></i> Kelompok</span>
+            <i class="fas fa-chevron-down chevron-icon"></i>
+          </a>
+          <ul id="kelompokMenu" class="submenu">
+            <li>
+              <a href="pendaftarankelompok.html">
+                <span class="link-left"><i class="fas fa-file-signature"></i> Pendaftaran Kelompok</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sejarah" id="navSejarahLink" onclick="openMainView('sejarahView', this); return false;">
+                <span class="link-left"><i class="fas fa-landmark"></i> Sejarah Kelompok</span>
+              </a>
+            </li>
+            <li>
+              <a href="datadasarkelompok.html">
+                <span class="link-left"><i class="fas fa-database"></i> Data Dasar Kelompok</span>
+              </a>
+            </li>
+            <li>
+              <a href="dataanggotakelompok.html">
+                <span class="link-left"><i class="fas fa-address-book"></i> Data Anggota Kelompok</span>
+              </a>
+            </li>
+            <li>
+              <a href="datakomoditasperikanan.html">
+                <span class="link-left"><i class="fas fa-fish-fins"></i> Data Komoditas Perikanan</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- HASIL DATA KELOMPOK -->
+        <li>
+          <a href="hasildatakelompok.html">
+            <span class="link-left"><i class="fas fa-chart-bar"></i> Hasil Data Kelompok</span>
+          </a>
+        </li>
+
+        <!-- DROPDOWN HASIL TUGAS INDIVIDU -->
+        <li>
+          <a href="#" id="tugasToggleBtn" onclick="toggleMenu('tugasMenu', this); return false;">
+            <span class="link-left"><i class="fas fa-laptop-code"></i> Hasil Tugas Individu</span>
+            <i class="fas fa-chevron-down chevron-icon"></i>
+          </a>
+          <ul id="tugasMenu" class="submenu">
+            <!-- Ganti href="#" dengan link GitHub Pages / halaman masing-masing anggota -->
+            <li><a href="#" target="_blank">Barlianor</a></li>
+            <li><a href="#" target="_blank">Albert Clodius Vascal</a></li>
+            <li><a href="#" target="_blank">Riefa Andrianie Kurnia Putri</a></li>
+            <li><a href="#" target="_blank">Amanda Tasya Salsabila</a></li>
+            <li><a href="#" target="_blank">Izmi Agustina Nadila</a></li>
+            <li><a href="#" target="_blank">Andhara Dila Manggala Putri</a></li>
+            <li><a href="#syahmira" id="navSyahmiraLink" onclick="openMainView('syahmiraView', this); return false;">Syahmira Maulida Nayla</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Buka Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h2 id="topbarTitle">Sistem Informasi POKLAHSAR</h2>
+      </div>
+      <div class="topbar-badge">
+        <i class="fas fa-user-circle"></i>
+        <span id="topbarBadgeText">Sosial Ekonomi Perikanan</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- =====================================
+           TAMPILAN 1: MENU AWAL (PERSIS SEPERTI SCREENSHOT)
+      ====================================== -->
+      <div id="menuView" class="main-view active">
+        <!-- HERO SECTION -->
+        <section class="hero">
+          <div class="hero-image-wrap">
+            <img src="fpik.jpg" alt="POKLAHSAR FPIK" onerror="this.style.display='none'">
+            <div class="hero-overlay-tag">
+              <i class="fas fa-water"></i> Digitalisasi Administrasi Perikanan
+            </div>
+          </div>
+          <div class="hero-content">
+            <h2>Selamat Datang di Sistem Informasi POKLAHSAR</h2>
+            <p>
+              POKLAHSAR (Kelompok Pengolah dan Pemasar Hasil Perikanan) merupakan kelompok masyarakat yang bergerak dalam kegiatan pengolahan dan pemasaran hasil perikanan untuk meningkatkan nilai tambah produk, memperluas pasar, dan meningkatkan kesejahteraan anggota kelompok.
+            </p>
+            <p>
+              Aplikasi ini digunakan untuk membantu pengelolaan administrasi kelompok, data anggota, keuangan, produksi, inventaris, pertemuan, pemasaran, serta penyusunan dokumen usaha secara digital sehingga lebih efektif, efisien, dan transparan.
+            </p>
+          </div>
+        </section>
+
+        <!-- TAMPILAN HASIL DATA KELOMPOK -->
+        <div class="section-header">
+          <h3><i class="fas fa-chart-pie"></i> Tampilan Hasil Data Kelompok</h3>
+          <a href="hasildatakelompok.html" class="btn-primary-outline">
+            Lihat Detail Lengkap <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <section class="stats-grid">
+          <a href="dataanggotakelompok.html" class="stat-card">
+            <div class="stat-icon bg-blue"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+              <h4>Anggota Kelompok</h4>
+              <div class="stat-value">7 Orang</div>
+              <span>Lihat Data Anggota &rarr;</span>
+            </div>
+          </a>
+
+          <a href="datakomoditasperikanan.html" class="stat-card">
+            <div class="stat-icon bg-cyan"><i class="fas fa-fish"></i></div>
+            <div class="stat-info">
+              <h4>Komoditas Perikanan</h4>
+              <div class="stat-value">Olahan &amp; Segar</div>
+              <span>Lihat Komoditas &rarr;</span>
+            </div>
+          </a>
+
+          <a href="kaskelompok.html" class="stat-card">
+            <div class="stat-icon bg-emerald"><i class="fas fa-book-open"></i></div>
+            <div class="stat-info">
+              <h4>Administrasi Buku</h4>
+              <div class="stat-value">5 Buku Aktif</div>
+              <span>Tamu, Kas, Notulen, RUK, RUB</span>
+            </div>
+          </a>
+
+          <a href="produksikelompok.html" class="stat-card">
+            <div class="stat-icon bg-amber"><i class="fas fa-industry"></i></div>
+            <div class="stat-info">
+              <h4>Produksi &amp; Kegiatan</h4>
+              <div class="stat-value">Terdata Digital</div>
+              <span>Lihat Produksi Kelompok &rarr;</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- TAMPILAN HASIL TUGAS INDIVIDU -->
+        <div class="section-header">
+          <h3><i class="fas fa-laptop-code"></i> Hasil Tugas Individu</h3>
+        </div>
+
+        <section class="members-grid">
+          <!-- Ganti href="#" dengan link GitHub Pages / halaman masing-masing anggota -->
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">BA</div>
+            <div class="member-meta">
+              <h4>Barlianor</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">AC</div>
+            <div class="member-meta">
+              <h4>Albert Clodius Vascal</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">RA</div>
+            <div class="member-meta">
+              <h4>Riefa Andrianie Kurnia Putri</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">AT</div>
+            <div class="member-meta">
+              <h4>Amanda Tasya Salsabila</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">IA</div>
+            <div class="member-meta">
+              <h4>Izmi Agustina Nadila</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#" target="_blank" class="member-card">
+            <div class="member-avatar">AD</div>
+            <div class="member-meta">
+              <h4>Andhara Dila Manggala Putri</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-external-link-alt member-arrow"></i>
+          </a>
+
+          <a href="#syahmira" class="member-card" onclick="openMainView('syahmiraView', document.getElementById('navSyahmiraLink')); return false;">
+            <div class="member-avatar">SM</div>
+            <div class="member-meta">
+              <h4>Syahmira Maulida Nayla</h4>
+              <p><i class="fas fa-globe"></i> Tugas Individu</p>
+            </div>
+            <i class="fas fa-arrow-right member-arrow"></i>
+          </a>
+        </section>
+      </div>
+
+      <!-- =====================================
+           TAMPILAN 2: SEJARAH KELOMPOK
+      ====================================== -->
+      <div id="sejarahView" class="main-view">
+        <section class="page-banner">
+          <p class="eyebrow">Profil dan sejarah kelompok</p>
+          <h1>DASHBOARD POKLAHSAR</h1>
+          <p>Sejarah Kelompok Pengolah dan Pemasar Hasil Perikanan</p>
+        </section>
+
+        <div class="history-layout">
+          <aside class="group-nav-card" aria-label="Navigasi kelompok">
+            <p class="nav-title">DAFTAR KELOMPOK</p>
+            <div class="nav-list">
+              <button class="nav-btn active" data-page="beranda"><span class="dot"></span>Halaman Muka</button>
+              <button class="nav-btn" data-page="alkhalifi"><span class="dot"></span>POKLAHSAR Al Khalifi</button>
+              <button class="nav-btn" data-page="kamilah"><span class="dot"></span>POKLAHSAR Kamilah</button>
+              <button class="nav-btn" data-page="maju"><span class="dot"></span>POKLAHSAR Maju Bersama</button>
+              <button class="nav-btn" data-page="windy"><span class="dot"></span>POKLAHSAR Windy Sekumpul</button>
+              <button class="nav-btn" data-page="berkatsejahtera"><span class="dot"></span>POKLAHSAR Berkat Sejahtera</button>
+            </div>
+          </aside>
+
+          <section class="history-article-card">
+            <!-- HALAMAN MUKA -->
+            <article class="page active" id="beranda">
+              <span class="tag">HALAMAN MUKA</span>
+              <h2>Sejarah Kelompok POKLAHSAR</h2>
+              <p class="intro">POKLAHSAR (Kelompok Pengolah dan Pemasar Hasil Perikanan) merupakan kelompok masyarakat yang bergerak dalam bidang pengolahan dan pemasaran hasil perikanan, baik berupa ikan maupun hasil perikanan lainnya. Kelompok ini dibentuk sebagai wadah bagi masyarakat untuk bekerja sama dalam mengembangkan kegiatan usaha pengolahan hasil perikanan menjadi berbagai produk yang memiliki nilai tambah dan nilai ekonomi.</p>
+              <p>Kegiatan POKLAHSAR meliputi pemanfaatan bahan baku hasil perikanan, proses pengolahan, pengemasan, hingga pemasaran produk kepada konsumen.</p>
+              <p>Keberadaan POKLAHSAR juga berperan dalam mendorong pengembangan potensi sumber daya perikanan melalui diversifikasi produk olahan agar lebih beragam dan memiliki daya saing di pasaran. Selain itu, kelompok ini menjadi sarana bagi para anggota untuk meningkatkan keterampilan, pengetahuan, serta kemampuan dalam mengelola usaha secara bersama.</p>
+              <p>Melalui kegiatan pengolahan dan pemasaran hasil perikanan, POKLAHSAR diharapkan mampu meningkatkan pendapatan anggota, membuka peluang usaha, menciptakan kemandirian ekonomi, serta meningkatkan kesejahteraan anggota kelompok dan masyarakat di sekitarnya.</p>
+              <div class="welcome">
+                <strong>Selamat datang!</strong><br>
+                Pilih nama kelompok pada menu di sebelah kiri untuk membaca latar belakang, tujuan, serta visi dan misi masing-masing POKLAHSAR.
+              </div>
+              <div class="stats">
+                <div class="stat"><b>4 profil</b><span>Profil dengan uraian lengkap yang sudah dimasukkan</span></div>
+                <div class="stat"><b>5 menu</b><span>Halaman muka dan seluruh profil kelompok POKLAHSAR telah tersedia</span></div>
+              </div>
+            </article>
+
+            <!-- POKLAHSAR AL KHALIFI -->
+            <article class="page" id="alkhalifi">
+              <span class="tag">PROFIL KELOMPOK</span>
+              <h2>POKLAHSAR Al Khalifi</h2>
+              <h3>A. Latar Belakang</h3>
+              <p>POKLAHSAR Al Khalifi merupakan kelompok usaha pengolahan dan pemasaran hasil perikanan yang berlokasi di Desa Bincau, Kecamatan Martapura, Kabupaten Banjar, Kalimantan Selatan. Kelompok ini beranggotakan kaum perempuan yang mengembangkan usaha pengolahan berbahan baku ikan patin.</p>
+              <p>Kegiatan usaha kelompok berawal dari keinginan anggota untuk mengisi waktu luang dengan kegiatan produktif sekaligus memperoleh tambahan penghasilan keluarga. Produk awal yang dihasilkan berupa bakso dan nugget ikan patin. Pada tahun 2020, kelompok mendapatkan pendampingan dari Universitas Lambung Mangkurat berupa pelatihan diversifikasi produk, seperti kaki naga, otak-otak, dan sempol ikan patin.</p>
+              <h3>B. Tujuan Kelompok</h3>
+              <p>Tujuan kelompok adalah meningkatkan kegiatan produktif anggota melalui pengolahan hasil perikanan, mengembangkan keterampilan dalam menghasilkan produk olahan ikan patin yang bernilai tambah, memperkuat kerja sama antaranggota, serta membantu meningkatkan pendapatan dan kesejahteraan keluarga.</p>
+              <h3>C. Visi dan Misi Kelompok</h3>
+              <p>Visi POKLAHSAR Al Khalifi adalah menjadi kelompok pengolah dan pemasar hasil perikanan yang mandiri dan produktif dalam mengembangkan produk olahan ikan patin guna meningkatkan kesejahteraan anggota.</p>
+              <p>Misi kelompok adalah meningkatkan keterampilan anggota dalam pengolahan hasil perikanan, mengembangkan kualitas dan variasi produk, memperkuat kerja sama kelompok, serta memperluas pemasaran produk hasil perikanan.</p>
+              <div class="note">Catatan data: tahun awal usaha sekitar 2017 merupakan perkiraan dari keterangan usaha telah berjalan kurang lebih tiga tahun pada saat penelitian tahun 2020. Tanggal pendirian resmi belum terkonfirmasi. Visi dan misi di atas merupakan rumusan profil, bukan kutipan resmi pengurus.</div>
+            </article>
+
+            <!-- POKLAHSAR KAMILAH -->
+            <article class="page" id="kamilah">
+              <span class="tag">PROFIL KELOMPOK</span>
+              <h2>POKLAHSAR Kamilah</h2>
+              <h3>A. Latar Belakang</h3>
+              <p>POKLAHSAR Kamilah merupakan kelompok usaha pengolahan dan pemasaran hasil perikanan yang terbentuk pada tahun 2019 dengan jumlah anggota sebanyak 10 orang. Seluruh anggotanya merupakan perempuan beragama Islam dan berasal dari suku Bugis. Kelompok ini berada di Kelurahan Pejala, yaitu wilayah pesisir yang memiliki potensi perikanan cukup besar, terutama ikan dan udang.</p>
+              <p>Potensi tersebut dimanfaatkan masyarakat sebagai bahan baku berbagai produk olahan, seperti ikan asin, kerupuk udang, dan empek-empek. Pembentukan POKLAHSAR Kamilah bertujuan menjadi wadah kerja sama bagi anggota dalam mengembangkan usaha pengolahan hasil perikanan. Kegiatan kelompok ini didasari oleh keinginan anggota untuk memperoleh tambahan penghasilan, meningkatkan keterampilan, serta membantu meningkatkan kesejahteraan keluarga melalui usaha pengolahan dan pemasaran hasil perikanan.</p>
+              <h3>B. Tujuan Kelompok</h3>
+              <p>Tujuan pembentukan POKLAHSAR Kamilah adalah meningkatkan kerja sama antaranggota, mengembangkan usaha pengolahan dan pemasaran hasil perikanan, serta memanfaatkan potensi perikanan yang tersedia di Kelurahan Pejala. Selain itu, kelompok ini bertujuan menjadi wadah untuk bertukar pendapat dan pengalaman guna meningkatkan pendapatan serta kesejahteraan anggota dan keluarganya.</p>
+              <h3>C. Visi dan Misi Kelompok</h3>
+              <p>Visi POKLAHSAR Kamilah adalah mewujudkan kelompok usaha pengolahan dan pemasaran hasil perikanan yang mandiri dan berkembang guna meningkatkan kesejahteraan anggota.</p>
+              <p>Misi POKLAHSAR Kamilah adalah mengembangkan keterampilan anggota dalam mengolah hasil perikanan, meningkatkan kerja sama kelompok, memanfaatkan potensi perikanan secara optimal, serta mengembangkan pemasaran produk olahan untuk meningkatkan pendapatan anggota kelompok.</p>
+              <div class="note">Profil ini menggunakan uraian yang diberikan untuk dashboard. Pastikan kembali data anggota dan visi-misi kepada pengurus jika akan dipublikasikan sebagai profil resmi.</div>
+            </article>
+
+            <!-- POKLAHSAR MAJU BERSAMA -->
+            <article class="page" id="maju">
+              <span class="tag">PROFIL KELOMPOK</span>
+              <h2>POKLAHSAR Maju Bersama</h2>
+              <p class="group-lead">Kelompok pengolah dan pemasar hasil perikanan di Kota Banjarbaru, Kalimantan Selatan yang mulai beroperasi sejak tahun 2018.</p>
+
+              <h3>A. Latar Belakang</h3>
+              <p>POKLAHSAR Maju Bersama merupakan kelompok pengolah dan pemasar hasil perikanan yang berada di Kota Banjarbaru, Kalimantan Selatan. Kelompok ini mulai menjalankan kegiatan usaha pada tahun 2018 dengan Marlina sebagai ketua kelompok. Kegiatan usaha kelompok ini berfokus pada pengolahan hasil perikanan menjadi berbagai produk yang memiliki nilai tambah dan nilai ekonomi.</p>
+              <p>Produk yang dihasilkan antara lain sambal goreng ikan, teri kacang crispy, dan nugget ikan. Pengolahan tersebut dilakukan sebagai upaya untuk meningkatkan pemanfaatan hasil perikanan sekaligus menyediakan beragam produk olahan bagi konsumen. Berdasarkan data kelompok pengolah dan pemasar hasil perikanan Kota Banjarbaru tahun 2023, POKLAHSAR Maju Bersama memiliki omzet usaha sekitar Rp2.000.000 per bulan.</p>
+
+              <h3>B. Tujuan Kelompok</h3>
+              <p>Tujuan POKLAHSAR Maju Bersama adalah mengembangkan usaha pengolahan hasil perikanan, meningkatkan nilai tambah produk olahan ikan, serta memperluas pemasaran guna meningkatkan pendapatan dan kesejahteraan anggota kelompok.</p>
+
+              <h3>C. Visi dan Misi Kelompok</h3>
+              <h4>Visi</h4>
+              <p>Visi POKLAHSAR Maju Bersama adalah mewujudkan usaha pengolahan dan pemasaran hasil perikanan yang mandiri, produktif, dan berdaya saing.</p>
+              <h4>Misi</h4>
+              <p>Misi POKLAHSAR Maju Bersama adalah mengembangkan berbagai produk olahan ikan, menjaga kualitas produk, meningkatkan pemasaran, serta mengoptimalkan pemanfaatan hasil perikanan untuk meningkatkan nilai ekonomi dan kesejahteraan anggota kelompok.</p>
+
+              <div class="note">
+                Sumber: <a href="https://sites.google.com/view/dashboardpoklashar/poklashar-maju-bersama" target="_blank" rel="noopener noreferrer">Dashboard Poklashar, halaman Poklashar Maju Bersama</a>.
+              </div>
+            </article>
+
+            <!-- POKLAHSAR WINDY SEKUMPUL -->
+            <article class="page" id="windy">
+              <span class="tag">PROFIL KELOMPOK</span>
+              <h2>POKLAHSAR Windy Sekumpul</h2>
+              <p class="group-lead">Usaha pengolahan hasil perikanan di Kalimantan Selatan yang bermula dari satu kilogram tepung dan resep pempek turun-temurun.</p>
+
+              <h3>A. Latar Belakang</h3>
+              <p>POKLAHSAR Windy Sekumpul berawal dari usaha Ibu Wiwik Kusumawati yang didirikan pada tahun 2008 setelah beliau bersama keluarga merantau dari Palembang ke Kalimantan Selatan untuk memperbaiki kondisi ekonomi keluarga. Berbekal keterampilan membuat pempek yang diwariskan secara turun-temurun, beliau memanfaatkan kemampuan tersebut sebagai peluang usaha untuk memenuhi kebutuhan keluarga.</p>
+              <p>Pada awalnya, usaha ini hanya memproduksi dua jenis pempek, yaitu pempek udang dan pempek telur kecil, dengan modal sekitar 1 kg tepung terigu. Penjualan pertama dilakukan di depan rumah kontrakan, kemudian berkembang dengan menggunakan gerobak untuk berjualan keliling di sekitar Jalan Sekumpul hingga depan Kubah Abah Guru Sekumpul. Setelah sekitar delapan bulan, usaha tersebut mulai berkembang hingga Ibu Wiwik mampu menyewa sebuah ruko yang digunakan sebagai tempat produksi sekaligus pemasaran produk pempek.</p>
+
+              <h3>B. Tujuan Kelompok</h3>
+              <p>Tujuan POKLAHSAR Windy Sekumpul adalah mengembangkan usaha pengolahan hasil perikanan, meningkatkan nilai tambah produk olahan ikan, serta memperluas pemasaran produk. Selain itu, usaha ini bertujuan meningkatkan pendapatan dan membantu memenuhi kebutuhan ekonomi keluarga.</p>
+
+              <h3>C. Visi dan Misi Kelompok</h3>
+              <h4>Visi</h4>
+              <p>POKLAHSAR Windy Sekumpul adalah menjadi usaha pengolahan hasil perikanan yang mandiri dan berkembang serta mampu menghasilkan produk berkualitas.</p>
+              <h4>Misi</h4>
+              <p>POKLAHSAR Windy Sekumpul adalah mengembangkan produk olahan berbahan dasar hasil perikanan, menjaga kualitas produk, meningkatkan pemasaran, serta mengembangkan usaha secara berkelanjutan guna meningkatkan kesejahteraan.</p>
+
+              <div class="note">
+                Sumber: <a href="https://sites.google.com/view/dashboardpoklashar/poklashar-windy-sekumpul" target="_blank" rel="noopener noreferrer">Dashboard Poklashar, halaman Poklashar Windy Sekumpul</a>.
+              </div>
+            </article>
+
+            <!-- POKLAHSAR BERKAT SEJAHTERA -->
+            <article class="page" id="berkatsejahtera">
+              <span class="tag">PROFIL KELOMPOK</span>
+              <h2>POKLAHSAR Berkat Sejahtera</h2>
+              <h3>A. Latar Belakang</h3>
+              <p>POKLAHSAR Berkat Sejahtera merupakan kelompok pengolah dan pemasar hasil perikanan yang berlokasi di Kelurahan Sungai Besar, Kota Banjarbaru, Kalimantan Selatan. Kelompok ini mulai menjalankan kegiatan usaha pada tahun 2015 dengan Sugian Noor sebagai ketua kelompok. Kegiatan usaha kelompok ini dilatarbelakangi oleh pemanfaatan hasil perikanan menjadi berbagai produk olahan yang memiliki nilai tambah dan nilai ekonomi.</p>
+              <p>Adapun produk yang dihasilkan POKLAHSAR Berkat Sejahtera antara lain albumin ikan, abon ikan, bio soto, ekstrak ikan, dan babongko ikan. Berbagai produk tersebut menunjukkan adanya upaya diversifikasi pengolahan hasil perikanan untuk meningkatkan pemanfaatan ikan sebagai bahan baku usaha. Berdasarkan data tahun 2023, kelompok ini memiliki omzet sekitar Rp2.000.000 per bulan dan menjadi salah satu kelompok usaha yang berperan dalam kegiatan pengolahan serta pemasaran hasil perikanan di Kota Banjarbaru.</p>
+              <h3>B. Tujuan Kelompok</h3>
+              <p>Tujuan POKLAHSAR Berkat Sejahtera adalah mengembangkan usaha pengolahan hasil perikanan, meningkatkan nilai tambah produk, serta memperluas pemasaran hasil olahan ikan guna meningkatkan pendapatan dan kesejahteraan anggota kelompok.</p>
+              <h3>C. Visi dan Misi Kelompok</h3>
+              <p>Visi POKLAHSAR Berkat Sejahtera adalah mewujudkan usaha pengolahan dan pemasaran hasil perikanan yang mandiri, produktif, dan berkelanjutan.</p>
+              <p>Misi POKLAHSAR Berkat Sejahtera adalah mengembangkan diversifikasi produk olahan hasil perikanan, menjaga kualitas produk, meningkatkan pemasaran, serta mengoptimalkan pemanfaatan hasil perikanan untuk meningkatkan nilai ekonomi dan kesejahteraan anggota kelompok.</p>
+            </article>
+          </section>
+        </div>
+
+        <p class="sub-footer-note">Dashboard Sejarah POKLAHSAR &middot; Konten dapat diperbarui sesuai data kelompok yang telah diverifikasi.</p>
+      </div>
+
+      <!-- =====================================
+           TAMPILAN 3: BIODATA SYAHMIRA MAULIDA NAYLA
+      ====================================== -->
+      <div id="syahmiraView" class="main-view">
+        <div class="bio-wrapper">
+          <div class="bio-hero">
+            <button type="button" class="bio-back-btn" onclick="openMainView('menuView', document.getElementById('navMenuLink'))">&larr; Kembali ke Menu</button>
+            <div class="bio-avatar">
+              <img src="syahmira.jpg" alt="Foto Profil Syahmira" onerror="this.style.display='none'; this.parentElement.textContent='SM';">
+            </div>
+            <h2>Syahmira Maulida Nayla</h2>
+            <p>Mahasiswi &mdash; Fakultas Perikanan dan Ilmu Kelautan</p>
+          </div>
+
+          <div class="bio-navbar">
+            <button type="button" class="bio-tab active" onclick="showBioTab('bioBiodata', this)">Biodata</button>
+            <button type="button" class="bio-tab" onclick="showBioTab('bioHobi', this)">Hobi</button>
+            <button type="button" class="bio-tab" onclick="showBioTab('bioGaleri', this)">Galeri</button>
+          </div>
+
+          <div class="bio-body">
+            <div id="bioBiodata" class="bio-panel active">
+              <h3>&#128203; Biodata Pribadi</h3>
+              <div class="bio-row">
+                <div class="bio-label">Nama Lengkap</div>
+                <div class="bio-value">Syahmira Maulida Nayla</div>
+              </div>
+              <div class="bio-row">
+                <div class="bio-label">Nama Panggilan</div>
+                <div class="bio-value">Syahmira</div>
+              </div>
+              <div class="bio-row">
+                <div class="bio-label">Tempat, Tanggal Lahir</div>
+                <div class="bio-value">Kota, 30 April 2005</div>
+              </div>
+              <div class="bio-row">
+                <div class="bio-label">Jenis Kelamin</div>
+                <div class="bio-value">Perempuan</div>
+              </div>
+              <div class="bio-row">
+                <div class="bio-label">Agama</div>
+                <div class="bio-value">Islam</div>
+              </div>
+              <div class="bio-row">
+                <div class="bio-label">Alamat</div>
+                <div class="bio-value">Jl. Jeruk Gg. Kestela 7</div>
+              </div>
+            </div>
+
+            <div id="bioHobi" class="bio-panel">
+              <h3>&#127912; Hobi &amp; Minat</h3>
+              <div class="bio-placeholder">
+                Daftar hobi belum diisi. Silakan tambahkan daftar hobi Syahmira Maulida Nayla pada bagian ini.
+              </div>
+            </div>
+
+            <div id="bioGaleri" class="bio-panel">
+              <h3>&#128247; Galeri Foto</h3>
+              <div class="bio-placeholder">
+                Foto galeri belum ditambahkan. Anda dapat memasukkan foto kegiatan pada bagian ini.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      &copy; 2026 Sistem Informasi POKLAHSAR | Fakultas Perikanan dan Ilmu Kelautan
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu(menuId, element) {
+      const menu = document.getElementById(menuId);
+      const icon = element.querySelector(".chevron-icon");
+
+      menu.classList.toggle("open");
+
+      if (menu.classList.contains("open")) {
+        icon.classList.remove("fa-chevron-down");
+        icon.classList.add("fa-chevron-up");
+      } else {
+        icon.classList.remove("fa-chevron-up");
+        icon.classList.add("fa-chevron-down");
+      }
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("show");
+      document.getElementById("sidebarOverlay").classList.toggle("show");
+    }
+
+    // Berpindah antar tampilan utama tanpa mengubah sidebar menu awal
+    function openMainView(viewId, clickedLink) {
+      document.querySelectorAll('.main-view').forEach(view => view.classList.remove('active'));
+      const targetView = document.getElementById(viewId);
+      if (targetView) targetView.classList.add('active');
+
+      document.querySelectorAll('.sidebar .menu a').forEach(a => a.classList.remove('active-link'));
+      if (clickedLink) clickedLink.classList.add('active-link');
+
+      const titleEl = document.getElementById('topbarTitle');
+      const badgeEl = document.getElementById('topbarBadgeText');
+
+      if (viewId === 'menuView') {
+        titleEl.textContent = 'Sistem Informasi POKLAHSAR';
+        badgeEl.textContent = 'Sosial Ekonomi Perikanan';
+      } else if (viewId === 'sejarahView') {
+        titleEl.textContent = 'Sejarah Kelompok POKLAHSAR';
+        badgeEl.textContent = 'Kelompok › Sejarah Kelompok';
+      } else if (viewId === 'syahmiraView') {
+        titleEl.textContent = 'Biodata - Syahmira Maulida Nayla';
+        badgeEl.textContent = 'Hasil Tugas Individu';
+      }
+
+      // Tutup sidebar otomatis di layar HP saat berpindah halaman
+      if (window.innerWidth <= 900) {
+        document.getElementById("sidebar").classList.remove("show");
+        document.getElementById("sidebarOverlay").classList.remove("show");
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navigasi daftar kelompok di menu Sejarah Kelompok
+    const buttons = document.querySelectorAll('.nav-btn');
+    const pages = document.querySelectorAll('.page');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.classList.remove('active'));
+        pages.forEach(page => page.classList.remove('active'));
+        button.classList.add('active');
+        document.getElementById(button.dataset.page).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Navigasi tab pada halaman Biodata Syahmira
+    function showBioTab(panelId, btn) {
+      document.querySelectorAll('.bio-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.bio-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
