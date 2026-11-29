@@ -110,7 +110,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 22px;
         }
 
         .nav-links a {
@@ -472,6 +472,82 @@
         .card-5 .card-tag, .card-5 .arrow-btn { background: #f3e8ff; color: #7e22ce; }
         .card-5:hover .arrow-btn { background: #9333ea; color: #ffffff; }
 
+        /* Kartu Terpisah: Google Form Kepuasan Pengunjung Website */
+        .feedback-section {
+            margin-top: 32px;
+        }
+
+        .feedback-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 242, 248, 0.95) 55%, rgba(254, 249, 195, 0.9) 100%);
+            border: 2px solid #fbcfe8;
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 28px 30px;
+            text-decoration: none;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 16px 36px -12px rgba(219, 39, 119, 0.14);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 44px -12px rgba(219, 39, 119, 0.22);
+            border-color: #f472b6;
+        }
+
+        .feedback-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fce7f3;
+            color: #be185d;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 5px 13px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .feedback-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.48rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .feedback-info p {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.55;
+            max-width: 600px;
+        }
+
+        .feedback-action {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 12px 22px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px -6px rgba(236, 72, 153, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .feedback-card:hover .feedback-action {
+            transform: scale(1.04);
+        }
+
         footer {
             margin-top: 40px;
             text-align: center;
@@ -494,6 +570,11 @@
             }
             .nav-links {
                 display: none;
+            }
+            .feedback-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px 22px;
             }
         }
 
@@ -528,6 +609,7 @@
             <div class="nav-links">
                 <a href="#beranda">Beranda</a>
                 <a href="#karya">Eksplorasi Karya</a>
+                <a href="#kepuasan">Survei Pengunjung</a>
             </div>
             <div class="nav-status">
                 <span class="status-dot"></span>
@@ -644,6 +726,18 @@
                 </div>
             </a>
         </main>
+
+        <!-- Bagian Terpisah: Google Form Kepuasan Pengunjung Website -->
+        <section id="kepuasan" class="feedback-section">
+            <a href="kepuasan.html" class="feedback-card">
+                <div class="feedback-info">
+                    <span class="feedback-badge">💬 Visitor Feedback • Evaluasi Website</span>
+                    <h3>Google Form Kepuasan Pengunjung Website</h3>
+                    <p>Sampaikan penilaian dan masukanmu terhadap tampilan, kemudahan navigasi, serta kualitas informasi pada website portofolio ini.</p>
+                </div>
+                <span class="feedback-action">Isi Survei ↗</span>
+            </a>
+        </section>
 
         <footer>
             Andhara Dila Manggala Putri
