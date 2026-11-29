@@ -374,7 +374,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
-        /* Grid 4 Kartu */
+        /* Grid 5 Kartu (Bento Layout) */
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -464,6 +464,14 @@
         .card-4 .card-tag, .card-4 .arrow-btn { background: #e0f2fe; color: #0284c7; }
         .card-4:hover .arrow-btn { background: #0ea5e9; color: #ffffff; }
 
+        .card-5 {
+            grid-column: 1 / -1;
+            background: linear-gradient(145deg, #ffffff 30%, #f3e8ff 100%);
+            border-color: #e9d5ff;
+        }
+        .card-5 .card-tag, .card-5 .arrow-btn { background: #f3e8ff; color: #7e22ce; }
+        .card-5:hover .arrow-btn { background: #9333ea; color: #ffffff; }
+
         footer {
             margin-top: 40px;
             text-align: center;
@@ -492,6 +500,9 @@
         @media (max-width: 640px) {
             .bento-grid {
                 grid-template-columns: 1fr;
+            }
+            .card-5 {
+                grid-column: auto;
             }
             .section-header {
                 flex-direction: column;
@@ -532,7 +543,7 @@
                 </div>
                 <h1 class="hero-title">Andhara’s Digital Portfolio</h1>
                 <p class="hero-bio">
-                    Halo, selamat datang di ruang digitalku! Halaman ini merangkum tugas mata kuliah <strong>Sistem Informasi Manajemen Perikanan</strong>. Kamu bisa langsung mengakses 4 proyek di bawah ini sebagai dokumentasi perjalanan belajarku selama perkuliahan. Terima kasih banyak sudah berkunjung, selamat menjelajah!
+                    Halo, selamat datang di ruang digitalku! Halaman ini merangkum tugas mata kuliah <strong>Sistem Informasi Manajemen Perikanan</strong>. Kamu bisa langsung mengakses 5 proyek di bawah ini sebagai dokumentasi perjalanan belajarku selama perkuliahan. Terima kasih banyak sudah berkunjung, selamat menjelajah!
                 </p>
 
                 <div class="interest-tags">
@@ -573,10 +584,10 @@
                 <h2>Eksplorasi Karya & Proyek</h2>
                 <p>Kumpulan halaman web, formulir survei digital, dan kolaborasi tim.</p>
             </div>
-            <span class="project-count">4 Proyek Tersedia</span>
+            <span class="project-count">5 Proyek Tersedia</span>
         </div>
 
-        <!-- 4 Kartu Tugas -->
+        <!-- 5 Kartu Tugas -->
         <main class="bento-grid">
             <a href="tugas1.html" class="card card-1">
                 <div class="card-header">
@@ -613,12 +624,23 @@
 
             <a href="tugas4.html" class="card card-4">
                 <div class="card-header">
-                    <span class="card-tag">04 • Team Collaboration</span>
+                    <span class="card-tag">04 • Digital Survey</span>
                     <div class="arrow-btn">↗</div>
                 </div>
                 <div class="card-body">
-                    <h3>Website Poklahsar</h3>
-                    <p>Website Poklahsar Tugas Kelompok.</p>
+                    <h3>Google Form Poklahsar Individu</h3>
+                    <p>Formulir pendataan dan survei digital Poklahsar tugas individu.</p>
+                </div>
+            </a>
+
+            <a href="tugas5.html" class="card card-5">
+                <div class="card-header">
+                    <span class="card-tag">05 • Team Collaboration</span>
+                    <div class="arrow-btn">↗</div>
+                </div>
+                <div class="card-body">
+                    <h3>Website Kelompok Poklahsar</h3>
+                    <p>Website Sistem Informasi Poklahsar kolaborasi tugas kelompok.</p>
                 </div>
             </a>
         </main>
