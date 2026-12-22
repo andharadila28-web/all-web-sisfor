@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugas 04 - Google Form Poklahsar Individu (RUB) | Andhara's Digital Portfolio</title>
+    <title>Tugas 04 - Google Form Poklahsar Individu (RUB & Kepuasan Website) | Andhara's Digital Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -136,7 +136,7 @@
             backdrop-filter: blur(20px);
             border-radius: 30px;
             padding: 32px 34px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
             box-shadow: 0 20px 45px -15px rgba(2, 132, 199, 0.12), 0 10px 25px -10px rgba(0, 0, 0, 0.05);
         }
 
@@ -171,15 +171,127 @@
             font-size: 0.92rem;
             color: #475569;
             line-height: 1.65;
-            max-width: 780px;
+            max-width: 800px;
+            margin-bottom: 20px;
         }
 
-        /* 3 Kartu Tautan Utama RUB */
+        /* Navigasi Cepat Antar Bagian */
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quick-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 9px 18px;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+        }
+
+        .quick-pill.blue {
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
+            color: #0284c7;
+        }
+
+        .quick-pill.blue:hover {
+            background: #0284c7;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .quick-pill.pink {
+            background: #fce7f3;
+            border: 1px solid #fbcfe8;
+            color: #be185d;
+        }
+
+        .quick-pill.pink:hover {
+            background: #db2777;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Pembatas & Header Tiap Bagian Survei */
+        .part-block {
+            scroll-margin-top: 20px;
+        }
+
+        .part-block + .part-block {
+            margin-top: 42px;
+            padding-top: 32px;
+            border-top: 2px dashed rgba(203, 213, 225, 0.8);
+        }
+
+        .part-header {
+            background: rgba(255, 255, 255, 0.84);
+            border: 2px solid #ffffff;
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 22px 26px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.06);
+        }
+
+        .part-header.blue-accent {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.85) 100%);
+            border-color: #bae6fd;
+        }
+
+        .part-header.pink-accent {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(252, 231, 243, 0.88) 100%);
+            border-color: #fbcfe8;
+        }
+
+        .part-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+        }
+
+        .part-badge.blue {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+
+        .part-badge.pink {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .part-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .part-header p {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        /* 3 Kartu Tautan Utama */
         .resource-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
-            margin-bottom: 28px;
+            margin-bottom: 24px;
         }
 
         .resource-card {
@@ -263,6 +375,14 @@
         .res-form .res-btn { background: #9333ea; color: #ffffff; }
         .res-form .res-btn:hover { background: #7e22ce; }
 
+        .res-form-pink {
+            background: linear-gradient(155deg, #ffffff 35%, #ffe4e6 100%);
+            border-color: #fecdd3;
+        }
+        .res-form-pink .res-icon, .res-form-pink .res-tag { background: #fce7f3; color: #be185d; }
+        .res-form-pink .res-btn { background: #ec4899; color: #ffffff; }
+        .res-form-pink .res-btn:hover { background: #db2777; }
+
         .res-sheet {
             background: linear-gradient(155deg, #ffffff 35%, #d1fae5 100%);
             border-color: #a7f3d0;
@@ -286,8 +406,12 @@
             backdrop-filter: blur(20px);
             border-radius: 28px;
             padding: 26px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
             box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.06);
+        }
+
+        .embed-section:last-child {
+            margin-bottom: 0;
         }
 
         .embed-header {
@@ -299,9 +423,9 @@
             margin-bottom: 16px;
         }
 
-        .embed-title-wrap h2 {
+        .embed-title-wrap h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
+            font-size: 1.38rem;
             font-weight: 700;
             color: #0f172a;
         }
@@ -343,6 +467,17 @@
             color: #ffffff;
         }
 
+        .embed-link.pink-link {
+            color: #be185d;
+            background: #fce7f3;
+            border-color: #fbcfe8;
+        }
+
+        .embed-link.pink-link:hover {
+            background: #db2777;
+            color: #ffffff;
+        }
+
         .iframe-box {
             width: 100%;
             border-radius: 18px;
@@ -366,7 +501,7 @@
         }
 
         footer {
-            margin-top: 24px;
+            margin-top: 34px;
             text-align: center;
             font-size: 0.82rem;
             font-weight: 600;
@@ -379,6 +514,9 @@
             }
             .header-card {
                 padding: 26px 22px;
+            }
+            .part-header {
+                padding: 20px 18px;
             }
             .page-title {
                 font-size: 1.75rem;
@@ -408,99 +546,205 @@
         <!-- Header Tugas 04 -->
         <section class="header-card">
             <div class="task-badge">04 • Digital Survey & Data Visualization</div>
-            <h1 class="page-title">Google Form Poklahsar Individu (RUB)</h1>
+            <h1 class="page-title">Google Form Poklahsar Individu</h1>
             <p class="page-desc">
-                Dokumentasi tugas individu mata kuliah <strong>Sistem Informasi Manajemen Perikanan</strong> mengenai pengumpulan data <strong>Rencana Usaha Bersama (RUB)</strong> Poklahsar menggunakan Google Form, penyimpanan database otomatis pada Google Spreadsheet, serta visualisasi dasbor interaktif di Looker Studio.
+                Dokumentasi tugas individu mata kuliah <strong>Sistem Informasi Manajemen Perikanan</strong> yang memuat dua instrumen survei digital terintegrasi dengan Google Spreadsheet dan Looker Studio: pendataan <strong>Rencana Usaha Bersama (RUB)</strong> serta evaluasi <strong>Tingkat Kepuasan Website</strong>.
             </p>
-        </section>
-
-        <!-- 3 Kartu Tautan Langsung -->
-        <section class="resource-grid">
-            <!-- Google Form RUB -->
-            <div class="resource-card res-form">
-                <div>
-                    <div class="res-top">
-                        <div class="res-icon">📝</div>
-                        <span class="res-tag">Instrumen Survei</span>
-                    </div>
-                    <h3>Google Form RUB</h3>
-                    <p>Formulir digital pengisian profil kelompok, kepengurusan, jenis usaha, rencana kebutuhan, jadwal pemanfaatan, dan total nilai RUB.</p>
-                </div>
-                <a href="https://forms.gle/n76qwn7QNW7TwMSEA" target="_blank" rel="noopener noreferrer" class="res-btn">
-                    Buka Google Form ↗
-                </a>
-            </div>
-
-            <!-- Spreadsheet RUB -->
-            <div class="resource-card res-sheet">
-                <div>
-                    <div class="res-top">
-                        <div class="res-icon">📊</div>
-                        <span class="res-tag">Database Respons</span>
-                    </div>
-                    <h3>Spreadsheet RUB</h3>
-                    <p>Rekapitulasi data hasil pengisian formulir Rencana Usaha Bersama yang terhubung langsung sebagai sumber data dasbor.</p>
-                </div>
-                <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml" target="_blank" rel="noopener noreferrer" class="res-btn">
-                    Buka Spreadsheet ↗
-                </a>
-            </div>
-
-            <!-- Looker Studio RUB -->
-            <div class="resource-card res-looker">
-                <div>
-                    <div class="res-top">
-                        <div class="res-icon">📈</div>
-                        <span class="res-tag">Visualisasi Data</span>
-                    </div>
-                    <h3>Looker Studio RUB</h3>
-                    <p>Dasbor interaktif untuk memantau jumlah kelompok, komposisi jenis usaha, instansi pengukuh, dan total nilai RUB.</p>
-                </div>
-                <a href="https://datastudio.google.com/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555" target="_blank" rel="noopener noreferrer" class="res-btn">
-                    Buka Looker Studio ↗
-                </a>
+            <div class="quick-nav">
+                <a href="#rub" class="quick-pill blue">01 • Survei RUB Poklahsar ↓</a>
+                <a href="#kepuasan" class="quick-pill pink">02 • Tingkat Kepuasan Website ↓</a>
             </div>
         </section>
 
-        <!-- Embed Looker Studio RUB -->
-        <section class="embed-section">
-            <div class="embed-header">
-                <div class="embed-title-wrap">
-                    <h2>Dasbor Interaktif Looker Studio RUB</h2>
-                    <p>Visualisasi data Rencana Usaha Bersama Poklahsar secara langsung.</p>
-                </div>
-                <a href="https://datastudio.google.com/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555" target="_blank" rel="noopener noreferrer" class="embed-link">
-                    Layar Penuh ↗
-                </a>
+        <!-- BAGIAN 1: GOOGLE FORM POKLAHSAR (RUB) -->
+        <section id="rub" class="part-block">
+            <div class="part-header blue-accent">
+                <span class="part-badge blue">Bagian 01 • Pendataan Kelompok</span>
+                <h2>Google Form Poklahsar (RUB)</h2>
+                <p>Pengumpulan data Rencana Usaha Bersama (RUB) Poklahsar menggunakan Google Form, penyimpanan database otomatis pada Google Spreadsheet, dan visualisasi dasbor di Looker Studio.</p>
             </div>
-            <div class="iframe-box">
-                <iframe
-                    class="iframe-looker"
-                    src="https://lookerstudio.google.com/embed/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555"
-                    allowfullscreen
-                    sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                    title="Dasbor Looker Studio RUB">
-                </iframe>
+
+            <!-- 3 Kartu Tautan Langsung RUB -->
+            <div class="resource-grid">
+                <div class="resource-card res-form">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">📝</div>
+                            <span class="res-tag">Instrumen Survei</span>
+                        </div>
+                        <h3>Google Form RUB</h3>
+                        <p>Formulir digital pengisian profil kelompok, kepengurusan, jenis usaha, rencana kebutuhan, jadwal pemanfaatan, dan total nilai RUB.</p>
+                    </div>
+                    <a href="https://forms.gle/n76qwn7QNW7TwMSEA" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Buka Google Form ↗
+                    </a>
+                </div>
+
+                <div class="resource-card res-sheet">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">📊</div>
+                            <span class="res-tag">Database Respons</span>
+                        </div>
+                        <h3>Spreadsheet RUB</h3>
+                        <p>Rekapitulasi data hasil pengisian formulir Rencana Usaha Bersama yang terhubung langsung sebagai sumber data dasbor.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Buka Spreadsheet ↗
+                    </a>
+                </div>
+
+                <div class="resource-card res-looker">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">📈</div>
+                            <span class="res-tag">Visualisasi Data</span>
+                        </div>
+                        <h3>Looker Studio RUB</h3>
+                        <p>Dasbor interaktif untuk memantau jumlah kelompok, komposisi jenis usaha, instansi pengukuh, dan total nilai RUB.</p>
+                    </div>
+                    <a href="https://datastudio.google.com/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Buka Looker Studio ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embed Looker Studio RUB -->
+            <div class="embed-section">
+                <div class="embed-header">
+                    <div class="embed-title-wrap">
+                        <h3>Dasbor Interaktif Looker Studio RUB</h3>
+                        <p>Visualisasi data Rencana Usaha Bersama Poklahsar secara langsung.</p>
+                    </div>
+                    <a href="https://datastudio.google.com/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555" target="_blank" rel="noopener noreferrer" class="embed-link">
+                        Layar Penuh ↗
+                    </a>
+                </div>
+                <div class="iframe-box">
+                    <iframe
+                        class="iframe-looker"
+                        src="https://lookerstudio.google.com/embed/reporting/d6855d90-90ad-4ab0-a5bd-f51c760b1555"
+                        allowfullscreen
+                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        title="Dasbor Looker Studio RUB">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Embed Spreadsheet RUB -->
+            <div class="embed-section">
+                <div class="embed-header">
+                    <div class="embed-title-wrap">
+                        <h3>Rekap Data Spreadsheet RUB</h3>
+                        <p>Pratinjau tabel respons Formulir Rencana Usaha Bersama.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml" target="_blank" rel="noopener noreferrer" class="embed-link sheet-link">
+                        Buka File Asli ↗
+                    </a>
+                </div>
+                <div class="iframe-box">
+                    <iframe
+                        class="iframe-sheet"
+                        src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml?widget=true&headers=false"
+                        title="Spreadsheet Rencana Usaha Bersama">
+                    </iframe>
+                </div>
             </div>
         </section>
 
-        <!-- Embed Spreadsheet RUB -->
-        <section class="embed-section">
-            <div class="embed-header">
-                <div class="embed-title-wrap">
-                    <h2>Rekap Data Spreadsheet RUB</h2>
-                    <p>Pratinjau tabel respons Formulir Rencana Usaha Bersama.</p>
-                </div>
-                <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml" target="_blank" rel="noopener noreferrer" class="embed-link sheet-link">
-                    Buka File Asli ↗
-                </a>
+        <!-- BAGIAN 2: GOOGLE FORM TINGKAT KEPUASAN WEBSITE -->
+        <section id="kepuasan" class="part-block">
+            <div class="part-header pink-accent">
+                <span class="part-badge pink">Bagian 02 • Evaluasi Pengunjung</span>
+                <h2>Google Form Tingkat Kepuasan Website</h2>
+                <p>Formulir evaluasi tingkat kepuasan pengunjung terhadap tampilan, informasi, kemudahan navigasi, dan kualitas layanan website, lengkap dengan rekap spreadsheet dan dasbor Looker Studio.</p>
             </div>
-            <div class="iframe-box">
-                <iframe
-                    class="iframe-sheet"
-                    src="https://docs.google.com/spreadsheets/d/e/2PACX-1vTVIodiMxJAjStLa--btzb0OWk_hchGudjxXI4gpxGLneMK6hB01uOkAT86QVKufmHZCakAm7LnbgK7/pubhtml?widget=true&headers=false"
-                    title="Spreadsheet Rencana Usaha Bersama">
-                </iframe>
+
+            <!-- 3 Kartu Tautan Langsung Kepuasan Website -->
+            <div class="resource-grid">
+                <div class="resource-card res-form-pink">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">💬</div>
+                            <span class="res-tag">Survei Kepuasan</span>
+                        </div>
+                        <h3>Google Form Kepuasan</h3>
+                        <p>Kuesioner penilaian dan masukan pengunjung terhadap kinerja, informasi, navigasi, serta layanan website Poklahsar.</p>
+                    </div>
+                    <a href="https://forms.gle/g3f6b8uKjWh7bkC6A" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Isi Google Form ↗
+                    </a>
+                </div>
+
+                <div class="resource-card res-sheet">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">📊</div>
+                            <span class="res-tag">Database Respons</span>
+                        </div>
+                        <h3>Spreadsheet Kepuasan</h3>
+                        <p>Rekapitulasi data jawaban responden survei tingkat kepuasan website yang tersambung ke dasbor Looker Studio.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1e4T-L2-vreYYeB4zcq2QP107kEeiJubrqA4aH2erGvg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Buka Spreadsheet ↗
+                    </a>
+                </div>
+
+                <div class="resource-card res-looker">
+                    <div>
+                        <div class="res-top">
+                            <div class="res-icon">📈</div>
+                            <span class="res-tag">Visualisasi Data</span>
+                        </div>
+                        <h3>Looker Studio Kepuasan</h3>
+                        <p>Dasbor analisis interaktif untuk melihat hasil penilaian dan distribusi tingkat kepuasan pengunjung website.</p>
+                    </div>
+                    <a href="https://datastudio.google.com/reporting/c5483158-7ee6-413b-8d74-92301ca41c57" target="_blank" rel="noopener noreferrer" class="res-btn">
+                        Buka Looker Studio ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embed Looker Studio Kepuasan -->
+            <div class="embed-section">
+                <div class="embed-header">
+                    <div class="embed-title-wrap">
+                        <h3>Dasbor Looker Studio Tingkat Kepuasan</h3>
+                        <p>Visualisasi hasil evaluasi kepuasan pengunjung website secara langsung.</p>
+                    </div>
+                    <a href="https://datastudio.google.com/reporting/c5483158-7ee6-413b-8d74-92301ca41c57" target="_blank" rel="noopener noreferrer" class="embed-link pink-link">
+                        Layar Penuh ↗
+                    </a>
+                </div>
+                <div class="iframe-box">
+                    <iframe
+                        class="iframe-looker"
+                        src="https://lookerstudio.google.com/embed/reporting/c5483158-7ee6-413b-8d74-92301ca41c57"
+                        allowfullscreen
+                        sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        title="Dasbor Looker Studio Tingkat Kepuasan Website">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Embed Spreadsheet Kepuasan -->
+            <div class="embed-section">
+                <div class="embed-header">
+                    <div class="embed-title-wrap">
+                        <h3>Rekap Data Spreadsheet Kepuasan</h3>
+                        <p>Pratinjau tabel respons kuesioner tingkat kepuasan pengunjung website.</p>
+                    </div>
+                    <a href="https://docs.google.com/spreadsheets/d/1e4T-L2-vreYYeB4zcq2QP107kEeiJubrqA4aH2erGvg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="embed-link sheet-link">
+                        Buka File Asli ↗
+                    </a>
+                </div>
+                <div class="iframe-box">
+                    <iframe
+                        class="iframe-sheet"
+                        src="https://docs.google.com/spreadsheets/d/1e4T-L2-vreYYeB4zcq2QP107kEeiJubrqA4aH2erGvg/preview"
+                        title="Spreadsheet Tingkat Kepuasan Website">
+                    </iframe>
+                </div>
             </div>
         </section>
 
